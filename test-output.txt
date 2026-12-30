@@ -1,0 +1,19 @@
+== Backend trên Host: /actuator/prometheus 200, /metrics 404
+== 1. Cấu hình cũ: localhost:8080
+"scrapeUrl":"http://localhost:8080/metrics"
+"lastError":"Get \"http://localhost:8080/metrics\": dial tcp [::1]:8080: connect: connection refused"
+"health":"down"
+== 2. Sửa target, quên metrics_path
+"scrapeUrl":"http://host.docker.internal:8080/metrics"
+"lastError":"server returned HTTP status 404 "
+"health":"down"
+== 3. Bản nộp: prometheus.yml
+"scrapeUrl":"http://host.docker.internal:8080/actuator/prometheus"
+"lastError":""
+"health":"up"
+Checking /etc/prometheus/prometheus.yml
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+{area="heap"} => 31012544 @[1798617849.417]
+{area="nonheap"} => 58452320 @[1798617849.417]
+== PASS
